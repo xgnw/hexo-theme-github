@@ -1,0 +1,11 @@
+<% const items = (page.posts && page.posts.items) ? page.posts.items : (page.posts.toArray ? page.posts.toArray() : []); %>
+<h1>Category: <%= page.category ? page.category.name : page.title %></h1>
+<% if (page.category && page.category.description) { %><p><%= page.category.description %></p><% } %>
+<ul class="post-list">
+  <% items.forEach(function (post) { %><%- partial('partials/post-card', { post: post }) %><% }); %>
+</ul>
+<nav class="pagination">
+  <% if (page.current > 1) { %><a href="<%= page.base %><%= page.current === 2 ? '' : 'page/' + (page.current - 1) + '/' %>">Previous</a><% } %>
+  <span><%= page.current %> / <%= page.total %></span>
+  <% if (page.current < page.total) { %><a href="<%= page.base %>page/<%= page.current + 1 %>/">Next</a><% } %>
+</nav>

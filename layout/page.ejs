@@ -1,0 +1,12 @@
+<article>
+  <header class="article-header">
+    <h1 class="article-title"><%= page.title %></h1>
+  </header>
+  <div class="article-content"><%- page.content %></div>
+</article>
+
+<% if (theme.comments && theme.comments.enabled) { %>
+<div id="page-comments">
+  <%- partial('partials/comments', { kind: 'SinglePage' }) %>
+</div>
+<% } %>

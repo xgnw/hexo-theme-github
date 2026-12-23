@@ -1,0 +1,19 @@
+<% const c = theme.comments || {}; %>
+<% if (c.enabled && c.provider === 'giscus') { %>
+<div
+  class="comments-giscus"
+  data-giscus
+  data-repo="<%= c.repo %>"
+  data-repo-id="<%= c.repo_id %>"
+  data-category="<%= c.category || 'Announcements' %>"
+  data-category-id="<%= c.category_id %>"
+  data-mapping="<%= c.mapping || 'pathname' %>"
+  data-lang="<%= c.lang || 'zh-CN' %>"
+></div>
+<% } else if (c.enabled) { %>
+<div class="comments-builtin" data-comments-endpoint="<%= c.endpoint || '/api/comments' %>" data-comments-kind="<%= kind %>">
+  <p class="comments-hint">评论组件需要后端接口（Cloudflare Pages Functions 或自建服务），见主题 README。</p>
+</div>
+<% } else { %>
+<p class="comments-hint">评论已关闭。</p>
+<% } %>

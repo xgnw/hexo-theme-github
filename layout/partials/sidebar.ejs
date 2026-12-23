@@ -1,0 +1,103 @@
+<% const s = gh_site(); const theme_ = theme; const profile = theme_.profile || {}; const sidebar = theme_.sidebar || {}; const postCount = site.posts.length; %>
+<aside class="profile-sidebar<%= (page.layout === 'characters' || page.layout === '404') ? ' is-hidden' : '' %>">
+  <div class="profile-card">
+    <img class="profile-avatar" src="<%= s.logo %>" alt="<%= s.name %>">
+    <div
+      class="profile-status"
+      tabindex="0"
+      data-status-text="<%= gh_status_text(profile.status || '☺') %>"
+      aria-label="<%= gh_status_text(profile.status || '☺') %>"
+    >
+      <span><%= profile.status || '☺' %></span>
+    </div>
+    <h1 class="profile-name"><%= s.name %></h1>
+    <p class="profile-username"><%= s.username %></p>
+    <ul class="profile-meta">
+      <% (profile.meta || []).forEach(function (item) { if (!item.text) return; %>
+      <li>
+        <iconify-icon class="meta-icon" icon="<%= item.icon || 'octicon:info-16' %>"></iconify-icon>
+        <% if (item.url) { %>
+        <a href="<%= item.url %>"<% if (/^https?:/i.test(item.url)) { %> target="_blank" rel="noreferrer"<% } %>><%= item.text %></a>
+        <% } else { %>
+        <span><%= item.text %></span>
+        <% } %>
+      </li>
+      <% }); %>
+      <% if (profile.show_stats !== false) { %>
+      <li class="profile-stats-row">
+        <a href="/archives/">
+          <span class="profile-stat-count"><%= postCount %></span>
+          <span>文章</span>
+        </a>
+        <span class="profile-stat-separator">·</span>
+        <span>
+          <span class="profile-stat-count" data-comment-total>0</span>
+          <span>评论</span>
+        </span>
+        <span class="profile-stat-separator">·</span>
+        <span>
+          <span class="profile-stat-count" data-visit-total>0</span>
+          <span>访问</span>
+        </span>
+      </li>
+      <% } %>
+    </ul>
+    <input class="sidebar-more-toggle" id="sidebar-more-toggle" type="checkbox" hidden>
+    <label class="sidebar-more-label" for="sidebar-more-toggle">
+      <span>更多信息</span>
+      <iconify-icon icon="octicon:chevron-down-16" aria-hidden="true"></iconify-icon>
+    </label>
+    <div class="sidebar-more">
+      <% if (sidebar.wechat_qrcode) { %>
+      <section class="sidebar-wechat">
+        <img src="<%= sidebar.wechat_qrcode %>" alt="公众号二维码">
+      </section>
+      <% } %>
+      <% if (sidebar.love && sidebar.love.enabled && sidebar.love.start_date) { %>
+      <section class="sidebar-love" data-love-start="<%= sidebar.love.start_date %>" data-love-counter>
+        <div class="sidebar-love-heading">
+          <iconify-icon icon="octicon:heart-16" aria-hidden="true"></iconify-icon>
+          <strong>恩爱计时</strong>
+        </div>
+        <div class="love-people">
+          <figure class="love-person">
+            <img class="love-person-avatar" src="<%= sidebar.love.person_one_avatar || s.logo %>" alt="<%= sidebar.love.person_one_name || '第一位' %>">
+            <figcaption><%= sidebar.love.person_one_name || '第一位' %></figcaption>
+          </figure>
+          <span class="love-heart" aria-label="相爱">
+            <iconify-icon icon="octicon:heart-fill-16" aria-hidden="true"></iconify-icon>
+          </span>
+          <figure class="love-person">
+            <img class="love-person-avatar" src="<%= sidebar.love.person_two_avatar || s.logo %>" alt="<%= sidebar.love.person_two_name || '第二位' %>">
+            <figcaption><%= sidebar.love.person_two_name || '第二位' %></figcaption>
+          </figure>
+        </div>
+        <p class="love-duration-label">我们已经在一起</p>
+        <time class="love-duration" data-love-elapsed aria-live="polite">正在计算...</time>
+      </section>
+      <% } %>
+      <% if (sidebar.show_tags) { %>
+      <section class="sidebar-tags" data-tag-animation="<%= sidebar.tag_animation || 'globe' %>" data-tag-limit="<%= sidebar.tag_limit || 40 %>" data-sidebar-tags>
+        <div class="sidebar-tags-heading">
+          <iconify-icon icon="octicon:tag-16" aria-hidden="true"></iconify-icon>
+          <strong>站点标签</strong>
+        </div>
+        <div class="sidebar-tag-sphere" aria-label="动态站点标签">
+          <div class="sidebar-tag-cloud" data-sidebar-tag-cloud></div>
+        </div>
+        <p class="sidebar-tags-empty" data-sidebar-tags-empty>暂无标签</p>
+      </section>
+      <% } %>
+      <% if (sidebar.show_categories) { %>
+      <section class="sidebar-categories" data-category-limit="<%= sidebar.category_limit || 20 %>" data-sidebar-categories>
+        <div class="sidebar-tags-heading sidebar-categories-heading">
+          <iconify-icon icon="octicon:tag-16" aria-hidden="true"></iconify-icon>
+          <strong>站点分类</strong>
+        </div>
+        <ul class="sidebar-category-list" data-sidebar-category-list></ul>
+        <p class="sidebar-tags-empty" data-sidebar-categories-empty>暂无分类</p>
+      </section>
+      <% } %>
+    </div>
+  </div>
+</aside>

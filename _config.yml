@@ -1,0 +1,151 @@
+# GitHub 风格 Hexo 主题（由 halo-theme-github 静态站移植）
+# 站点标题、头像等基础信息在博客根目录 _config.yml 里配置，这里放主题自己的设置。
+
+# ------------------------------ 顶部导航 ------------------------------
+# path 与页面路径一致；icon 留空则按路径自动匹配默认图标
+menu:
+  - name: 首页
+    path: /
+  - name: 文章
+    path: /archives/
+  - name: 标签
+    path: /tags/
+  - name: 分类
+    path: /categories/
+  - name: 角色
+    path: /characters/
+    icon: octicon:people-16
+  - name: 关于
+    path: /about/
+
+# 导航计数（文章数显示在「文章」菜单右侧）
+menu_show_post_count: true
+
+# ------------------------------ 个人信息 ------------------------------
+profile:
+  # 留空则用站点标题 / 站点作者
+  name: ''
+  username: ''
+  # 头像，留空用 avatar.svg
+  avatar: ''
+  # 状态 emoji（鼠标悬停显示中文说明）
+  status: '💻'
+  # 资料行：[{ text, icon, url }]
+  meta: []
+  show_stats: true
+
+# 公告条
+announcement:
+  enabled: false
+  content: ''
+
+# ------------------------------ 侧边栏 ------------------------------
+sidebar:
+  show_tags: true
+  tag_animation: globe   # globe | cloud | none
+  tag_limit: 40
+  show_categories: true
+  category_limit: 20
+  # 公众号二维码图片
+  wechat_qrcode: ''
+  # 恩爱计时
+  love:
+    enabled: false
+    start_date: ''
+    person_one_name: ''
+    person_one_avatar: ''
+    person_two_name: ''
+    person_two_avatar: ''
+
+# ------------------------------ 顶栏工具 ------------------------------
+header:
+  clock: true
+  weather:
+    enabled: false
+    location: 武汉
+    auto_location: true
+
+# ------------------------------ 页脚 ------------------------------
+footer:
+  # 页脚各项从左到右的顺序，可任意调整
+  order:
+    - copyright
+    - halo
+    - records
+    - provider
+    - runtime
+  # 「由 XXX 驱动」文字
+  halo_text: ''
+  icp_number: ''
+  public_security_number: ''
+  provider_name: ''
+  provider_url: ''
+  provider_logo: ''
+  # 建站时间，用于「已运行 x 天」
+  site_start_time: ''
+
+# ------------------------------ 首页 ------------------------------
+home:
+  latest_count: 4
+  contribution_graph: true
+  contribution_graph_english: false
+  activity_limit: 6
+
+# ------------------------------ 关于页 ------------------------------
+# 访问 /about/ 且页面 front-matter 里写 layout: about 时套用这套版式
+about:
+  intro: ''
+  tags: []
+  skills: []
+  history: ''
+  promise_title: 十年之约
+  promise_subtitle: 十年之约，写给这座博客，也写给未来的自己。
+  promise_start: ''
+  promise_end: ''
+  contacts: []
+
+# ------------------------------ 评论 ------------------------------
+comments:
+  enabled: false
+  # giscus
+  provider: giscus
+  repo: ''
+  repo_id: ''
+  category: Announcements
+  category_id: ''
+  mapping: pathname
+  lang: zh-CN
+
+# ------------------------------ 图标覆盖 ------------------------------
+# 不填则用主题默认图标（与 Halo 主题一致），custom 里按 path 精确匹配
+icons:
+  home: ''
+  posts: ''
+  works: ''
+  photos: ''
+  moments: ''
+  links: ''
+  message: ''
+  sponsor: ''
+  love: ''
+  about: ''
+  business: ''
+  default_category: ''
+  category: ''
+  tags: ''
+  fallback: ''
+  custom: []
+  #   - path: /characters
+  #     icon: octicon:people-16
+
+# 角色墙每页说明（数据放在 source/characters/data.json）
+characters:
+  title: 角色墙
+  subtitle: 点头像选中，再点一次打开萌娘百科词条
+  # 无 wiki 字段时按 https://zh.moegirl.org.cn/<名字> 生成链接
+  wiki_base: https://zh.moegirl.org.cn/
+
+# 404 文案
+not_found:
+  title: 这里什么都没有
+  description: 页面可能已经被移动、删除，或者链接拼错了。

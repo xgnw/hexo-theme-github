@@ -1,0 +1,89 @@
+<%
+  const items = (page.posts && page.posts.items) ? page.posts.items : (page.posts || []);
+  const current = (page.posts && page.posts.page) || 1;
+  const totalPages = (page.posts && page.posts.totalPages) || 1;
+  const base = page.base || '/archives/';
+  const coverEnabled = !theme.styles || theme.styles.archive_cover_enabled !== false;
+%>
+<section class="repositories-page">
+  <div class="repositories-toolbar">
+    <button class="repository-search" type="button" data-search-trigger aria-label="搜索文章">
+      Find an article...
+    </button>
+    <div class="repository-filters" aria-label="文章筛选">
+      <button class="repository-filter-button" type="button" data-repository-filter="category" aria-expanded="false">
+        <span data-repository-filter-label>分类</span>
+        <span class="chevron"></span>
+      </button>
+      <button class="repository-filter-button" type="button" data-repository-filter="tag" aria-expanded="false">
+        <span data-repository-filter-label>标签</span>
+        <span class="chevron"></span>
+      </button>
+      <button class="repository-filter-button" type="button" data-repository-filter="sort" aria-expanded="false">
+        <span data-repository-filter-label>排序</span>
+        <span class="chevron"></span>
+      </button>
+    </div>
+  </div>
+
+  <ul class="repository-list">
+    <% items.forEach(function (post) {
+      const cover = coverEnabled ? (post.cover || '') : '';
+      const cats = post.categories ? post.categories.toArray() : [];
+      const tags = post.tags ? post.tags.toArray() : [];
+    %>
+    <li class="repository-list-item<%= cover ? ' repository-list-item--cover' : '' %>"<% if (cover) { %> style="--repository-cover: url('<%= cover %>')"<% } %> data-repository-title="<%= post.title %>" data-repository-date="<%= gh_iso(post.date) %>">
+      <div class="repository-list-copy">
+        <div class="repository-list-heading">
+          <h2 class="repository-list-title">
+            <a href="/<%= post.path %>"><%= post.title %></a>
+          </h2>
+          <% if (tags.length) { %>
+          <span class="repository-title-tags">
+            <% tags.forEach(function (tag) { %><a class="repository-title-tag" href="/<%= tag.path %>"><%= tag.name %></a><% }); %>
+          </span>
+          <% } %>
+        </div>
+        <p class="repository-list-desc"><%= gh_excerpt(post, 120) || '暂无文章摘要' %></p>
+        <div class="repository-list-meta">
+          <span class="language-dot"></span>
+          <% if (cats.length) { %>
+          <a href="/<%= cats[0].path %>"><%= cats[0].name %></a>
+          <% } else { %><span>未分类</span><% } %>
+          <time datetime="<%= gh_iso(post.date) %>">Updated <%= gh_date(post.date, 'MMM d') %></time>
+        </div>
+      </div>
+      <div class="repository-side">
+        <div class="repository-action-group" aria-label="文章操作">
+          <a class="repository-action-button" href="/<%= post.path %>#comments"><span>评论</span></a>
+        </div>
+        <div class="repository-engagement" data-repository-post-name="<%= post.slug || post.path %>" aria-label="文章互动：0 次访问，0 条评论">
+          <span class="repository-engagement-metric" data-engagement-kind="visit" data-engagement-count="0" data-visit-path="/<%= post.path %>" title="访问量">
+            <iconify-icon icon="octicon:eye-16" aria-hidden="true"></iconify-icon>
+            <span class="repository-engagement-value">0</span>
+          </span>
+          <span class="repository-engagement-metric" data-engagement-kind="comment" data-engagement-count="0" data-comment-path="/<%= post.path %>" title="评论数">
+            <iconify-icon icon="octicon:comment-16" aria-hidden="true"></iconify-icon>
+            <span class="repository-engagement-value">0</span>
+          </span>
+        </div>
+      </div>
+    </li>
+    <% }); %>
+  </ul>
+</section>
+
+<nav class="pagination">
+  <% if (current > 1) { %><a href="<%= base %><%= current === 2 ? '' : 'page/' + (current - 1) + '/' %>">Previous</a><% } %>
+  <span><%= current %> / <%= totalPages %></span>
+  <% if (current < totalPages) { %><a href="<%= base %>page/<%= current + 1 %>/">Next</a><% } %>
+</nav>
+
+<nav class="post-side-actions" aria-label="页面快捷操作">
+  <button class="post-side-action post-back-to-top" type="button" data-back-to-top aria-label="回到顶部" title="回到顶部" hidden>
+    <iconify-icon icon="icon-park-outline:to-top" aria-hidden="true"></iconify-icon>
+  </button>
+  <button class="post-side-action post-scroll-bottom" type="button" data-scroll-bottom aria-label="直达底部" title="直达底部">
+    <iconify-icon icon="icon-park-outline:to-bottom" aria-hidden="true"></iconify-icon>
+  </button>
+</nav>

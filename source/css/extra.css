@@ -1,0 +1,50 @@
+/* Hexo 适配层：把 Hexo 默认代码高亮（figure.highlight + table.gutter）压平成一块普通代码块，
+   颜色仍由 highlight.js 的 span class 提供，去掉行号列与表格布局，避免双格错位。 */
+figure.highlight {
+  margin: 16px 0;
+  padding: 0;
+  border: 1px solid var(--border, #d0d7de);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--canvas-subtle, #f6f8fa);
+}
+
+figure.highlight table {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+figure.highlight table td,
+figure.highlight table th {
+  display: block;
+  border: 0;
+  padding: 0;
+}
+
+figure.highlight td.gutter,
+figure.highlight .gutter {
+  display: none;
+}
+
+figure.highlight td.code,
+figure.highlight .code {
+  display: block;
+  width: 100%;
+}
+
+figure.highlight pre {
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  background: transparent;
+  border: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+figure.highlight .line {
+  display: block;
+}

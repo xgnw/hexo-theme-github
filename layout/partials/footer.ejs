@@ -1,0 +1,63 @@
+<% const f = gh_footer(); %>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <% f.order.forEach(function (key) { %>
+      <% if (key === 'copyright') { %>
+      <span class="footer-copyright">
+        <span aria-hidden="true">©</span>
+        <span><%= f.year %></span>
+        <strong><%= f.siteTitle %></strong>
+        <span>保留所有权利</span>
+      </span>
+      <% } else if (key === 'halo') { %>
+      <span class="footer-halo"><%= f.haloText %></span>
+      <% } else if (key === 'records') { %>
+      <div class="footer-records">
+        <% if (f.icp) { %>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
+          <svg class="footer-icp-icon" viewBox="0 0 1024 1024" aria-hidden="true">
+            <path d="M893.866667 224c-44.8-14.933333-134.4-44.8-179.2-66.133333-89.6-44.8-123.733333-74.666667-157.866667-100.266667-12.8-10.666667-27.733333-14.933333-44.8-14.933333s-32 4.266667-44.8 12.8c-34.133333 25.6-68.266667 55.466667-157.866667 100.266666-44.8 21.333333-134.4 51.2-179.2 66.133334-29.866667 10.666667-46.933333 36.266667-44.8 66.133333 8.533333 98.133333 32 288 89.6 405.333333 68.266667 134.4 236.8 238.933333 302.933334 279.466667 10.666667 6.4 21.333333 8.533333 34.133333 8.533333s23.466667-2.133333 34.133333-8.533333c66.133333-40.533333 234.666667-145.066667 302.933334-279.466667 57.6-117.333333 81.066667-307.2 89.6-401.066666 2.133333-32-17.066667-59.733333-44.8-68.266667zM810.666667 674.133333c-42.666667 85.333333-138.666667 172.8-285.866667 262.4-4.266667 0-8.533333 2.133333-12.8 2.133334s-8.533333-2.133333-10.666667-4.266667c-149.333333-87.466667-245.333333-177.066667-288-260.266667C153.6 554.666667 132.266667 347.733333 128 288c-2.133333-14.933333 12.8-21.333333 17.066667-23.466667l17.066666-6.4c49.066667-17.066667 125.866667-42.666667 168.533334-64 81.066667-40.533333 119.466667-70.4 151.466666-93.866666 4.266667-4.266667 8.533333-6.4 12.8-10.666667 0-2.133333 6.4-4.266667 14.933334-4.266667 8.533333 0 14.933333 2.133333 17.066666 4.266667 4.266667 4.266667 8.533333 6.4 12.8 10.666667 29.866667 23.466667 68.266667 53.333333 151.466667 93.866666 42.666667 21.333333 117.333333 46.933333 168.533333 64l17.066667 6.4c4.266667 2.133333 17.066667 6.4 17.066667 23.466667-2.133333 59.733333-23.466667 266.666667-83.2 386.133333z" />
+          </svg>
+          <span><%= f.icp %></span>
+        </a>
+        <% } %>
+        <% if (f.police) { %>
+        <a href="https://beian.mps.gov.cn/#/query/webSearch" target="_blank" rel="noopener noreferrer">
+          <svg class="footer-public-security-icon" viewBox="0 0 1024 1024" aria-hidden="true">
+            <path d="M956.48 263.872l-2.752-24.064-24.384-0.96c-3.648-0.064-91.776-4.672-103.616-108.736l-1.984-17.28-16.384-6.08C517.248 0.064 517.504 0.192 509.632 0.064L501.504 0.064l-4.48 2.816C487.36 6.4 440.512 23.68 214.784 106.816L198.464 112.896l-1.984 17.28C184.832 231.168 101.888 238.464 92.672 238.848L68.544 239.808 65.6 263.872c-0.64 5.696-62.336 571.264 426.752 758.272L497.344 1024l27.584 0 4.928-1.856C1018.88 835.136 957.12 269.568 956.48 263.872z" />
+          </svg>
+          <span><%= f.police %></span>
+        </a>
+        <% } %>
+      </div>
+      <% } else if (key === 'provider') { %>
+      <span class="footer-provider-service">
+        <iconify-icon icon="material-symbols:cloud-outline" aria-hidden="true"></iconify-icon>
+        <% if (f.providerUrl) { %>
+        <a href="<%= f.providerUrl %>" target="_blank" rel="noopener noreferrer">
+          <% if (f.providerLogo) { %>
+          <img src="<%= f.providerLogo %>" alt="<%= f.providerName || '云服务商' %>">
+          <% } else { %>
+          <span><%= f.providerName %></span>
+          <% } %>
+        </a>
+        <% } else { %>
+        <span class="footer-provider-static">
+          <% if (f.providerLogo) { %>
+          <img src="<%= f.providerLogo %>" alt="<%= f.providerName || '云服务商' %>">
+          <% } else { %>
+          <span><%= f.providerName %></span>
+          <% } %>
+        </span>
+        <% } %>
+      </span>
+      <% } else if (key === 'runtime') { %>
+      <span class="footer-runtime">
+        <iconify-icon icon="mingcute:time-line" aria-hidden="true"></iconify-icon>
+        <span>已运行</span>
+        <strong data-site-runtime data-start="<%= f.startTime %>" aria-live="off">0 天 00 时 00 分 00 秒</strong>
+      </span>
+      <% } %>
+    <% }); %>
+  </div>
+</footer>

@@ -1,0 +1,16 @@
+<% const L = page.layout || layout; const s = gh_site(); const base = config.root || '/'; const asset = function (p) { return (base.endsWith('/') ? base : base + '/') + p.replace(/^\//, ''); }; %>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<% if (page.description) { %><meta name="description" content="<%= page.description %>"><% } %>
+<title><%= page.title ? page.title + ' - ' + s.title : s.title %></title>
+<link rel="icon" href="<%= asset('avatar.svg') %>">
+<script src="<%= asset('js/local-icons.js') %>"></script>
+<script type="module" src="<%= asset('js/main.js') %>"></script>
+<% if (L === 'index') { %><script type="module" src="<%= asset('js/index.js') %>"></script><% } %>
+<% if (L === 'post' || L === 'page') { %><script type="module" src="<%= asset('js/post.js') %>"></script><% } %>
+<% if (L === 'characters') { %>
+<link rel="stylesheet" href="<%= asset('characters/characters.css') %>">
+<script src="<%= asset('characters/characters.js') %>" defer></script>
+<% } %>
+<link rel="stylesheet" href="<%= asset('css/main.css') %>">
+<link rel="stylesheet" href="<%= asset('css/extra.css') %>">

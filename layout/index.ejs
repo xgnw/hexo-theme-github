@@ -1,0 +1,86 @@
+<%
+  const latest = site.posts.sort('-date').limit(theme.home && theme.home.latest_count ? theme.home.latest_count : 4).toArray();
+  const english = theme.home && theme.home.contribution_graph_english;
+%>
+<section class="section-heading">
+  <h2>最新文章</h2>
+  <a href="/archives/">更多文章</a>
+</section>
+
+<ul class="repo-grid pinned-repos">
+  <% latest.forEach(function (post) { %>
+  <li class="repo-card">
+    <div class="repo-card-header">
+      <h3 class="repo-name">
+        <a href="/<%= post.path %>"><%= post.title %></a>
+      </h3>
+      <span class="repo-visibility">
+        <% const tags = post.tags.toArray(); %>
+        <% if (tags.length) { %>
+        <a href="/<%= tags[0].path %>"><%= tags[0].name %></a>
+        <% } else { %>无标签<% } %>
+      </span>
+    </div>
+    <p class="repo-desc"><%= gh_excerpt(post, 110) || '暂无文章摘要' %></p>
+    <div class="repo-meta">
+      <span class="language-dot"></span>
+      <% const cats = post.categories.toArray(); %>
+      <% if (cats.length) { %>
+      <a href="/<%= cats[0].path %>"><%= cats[0].name %></a>
+      <% } else { %>未分类<% } %>
+    </div>
+  </li>
+  <% }); %>
+</ul>
+
+<div
+  class="contrib-layout"
+  data-contribution-root
+  data-activity-limit="<%= theme.home && theme.home.activity_limit ? theme.home.activity_limit : 6 %>"
+  data-contribution-language="<%= english ? 'en' : 'zh-CN' %>"
+>
+  <section class="contribution-area">
+    <div class="section-heading compact">
+      <h2 data-contribution-total><%= english ? 'Loading contributions...' : '正在加载贡献图...' %></h2>
+      <span class="contribution-source"><%= english ? 'Posts, moments, sponsors, tags, categories, and photos' : '文章、瞬间、赞助、标签、分类和图库' %></span>
+    </div>
+    <div class="contribution-panel">
+      <div class="contribution-scroll">
+        <div class="contribution-months" data-contribution-months></div>
+        <div class="contribution-body">
+          <div class="contribution-weekdays" aria-hidden="true">
+            <span><%= english ? 'Mon' : '周一' %></span>
+            <span><%= english ? 'Wed' : '周三' %></span>
+            <span><%= english ? 'Fri' : '周五' %></span>
+          </div>
+          <div class="contribution-graph" data-contribution-graph role="grid" aria-label="<%= english ? 'Site contribution graph' : '站点动态贡献图' %>"></div>
+        </div>
+      </div>
+      <div class="contribution-footer">
+        <a href="/archives/"><%= english ? 'View all posts' : '查看全部文章' %></a>
+        <div class="contribution-legend">
+          <span><%= english ? 'Less' : '少' %></span>
+          <span class="day level-0"></span>
+          <span class="day level-1"></span>
+          <span class="day level-2"></span>
+          <span class="day level-3"></span>
+          <span class="day level-4"></span>
+          <span><%= english ? 'More' : '多' %></span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <aside class="year-nav" data-contribution-years aria-label="<%= english ? 'Contribution years' : '贡献年份' %>"></aside>
+
+  <section class="activity-section">
+    <h2 data-activity-heading><%= english ? 'Site activity' : '站点动态' %></h2>
+    <div data-contribution-activity>
+      <p class="activity-empty"><%= english ? 'Loading activity...' : '正在加载站点动态...' %></p>
+    </div>
+    <nav class="pagination activity-pagination" data-activity-pagination hidden>
+      <button type="button" data-activity-previous><%= english ? 'Previous' : '上一页' %></button>
+      <span data-activity-page></span>
+      <button type="button" data-activity-next><%= english ? 'Next' : '下一页' %></button>
+    </nav>
+  </section>
+</div>

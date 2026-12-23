@@ -1,0 +1,36 @@
+<%
+  const theme_ = theme || {};
+  const styles = theme_.styles || {};
+  const fullShell = page.layout === 'characters' || page.layout === '404';
+  const shellClass = fullShell ? ' github-shell-full' : '';
+  const bodyClass = theme_.announcement && theme_.announcement.prayer_mode ? 'is-prayer-mode' : '';
+  const bg = styles.background_color || '#ffffff';
+  const accent = styles.accent_color || '#0969da';
+  const bgImage = styles.background_image ? ' --configured-background-image: url(' + styles.background_image + ');' : '';
+%>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <%- partial('partials/head') %>
+</head>
+<body style="--configured-page-bg: <%= bg %>; --configured-accent: <%= accent %>;<%= bgImage %>" class="<%= bodyClass %>">
+  <%- partial('partials/header') %>
+
+  <main class="site-main github-shell<%= shellClass %>">
+    <%- partial('partials/sidebar') %>
+    <div class="content-column<%= fullShell ? ' content-column-full' : '' %><%= page.layout === '404' ? ' not-found-column' : '' %>">
+      <%- body %>
+    </div>
+  </main>
+
+  <% if (page.layout === 'post' || page.layout === 'page' || page.layout === 'archives') { %>
+  <button class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden data-back-to-top>
+    <span class="back-to-top-icon" aria-hidden="true">
+      <iconify-icon icon="icon-park-outline:to-top"></iconify-icon>
+    </span>
+  </button>
+  <% } %>
+
+  <%- partial('partials/footer') %>
+</body>
+</html>
