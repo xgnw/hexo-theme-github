@@ -30,8 +30,9 @@ profile:
   avatar: ''
   # 状态 emoji（鼠标悬停显示中文说明）
   status: '💻'
-  # 资料行：[{ text, icon, url }]
-  meta: []
+  # 社交图标行：[{ icon, label, url }]，显示在名字下方
+  # 例：- { icon: octicon:mark-github-16, label: GitHub, url: 'https://github.com/xgnw' }
+  social: []
   show_stats: true
 
 # 公告条

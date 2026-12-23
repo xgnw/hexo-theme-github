@@ -13,16 +13,19 @@
     <h1 class="profile-name"><%= s.name %></h1>
     <p class="profile-username"><%= s.username %></p>
     <ul class="profile-meta">
-      <% (profile.meta || []).forEach(function (item) { if (!item.text) return; %>
-      <li>
-        <iconify-icon class="meta-icon" icon="<%= item.icon || 'octicon:info-16' %>"></iconify-icon>
-        <% if (item.url) { %>
-        <a href="<%= item.url %>"<% if (/^https?:/i.test(item.url)) { %> target="_blank" rel="noreferrer"<% } %>><%= item.text %></a>
-        <% } else { %>
-        <span><%= item.text %></span>
-        <% } %>
+      <% if ((profile.social || []).length) { %>
+      <li class="profile-social-row">
+        <ul class="profile-social">
+          <% (profile.social || []).forEach(function (item) { if (!item.icon) return; %>
+          <li>
+            <a href="<%= item.url || '#' %>" title="<%= item.label || '' %>" aria-label="<%= item.label || '' %>"<% if (/^https?:/i.test(item.url || '')) { %> target="_blank" rel="noreferrer"<% } %>>
+              <iconify-icon icon="<%= item.icon %>"></iconify-icon>
+            </a>
+          </li>
+          <% }); %>
+        </ul>
       </li>
-      <% }); %>
+      <% } %>
       <% if (profile.show_stats !== false) { %>
       <li class="profile-stats-row">
         <a href="/archives/">

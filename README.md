@@ -148,6 +148,20 @@ sidebar:
 ```
 
 列表第一项是默认显示的站点，点「东」按列表顺序往后切。
+
+### 侧栏社交图标
+
+头像名字下方是一排 28×28 的社交图标（`.profile-social`），悬停显示名称、变主题蓝并带浅灰底。配置在 `_config.yml` 的 `profile.social`：
+
+```yaml
+profile:
+  social:
+    - { icon: octicon:mark-github-16, label: GitHub, url: 'https://github.com/xgnw' }
+    - { icon: octicon:mail-16, label: 邮箱, url: 'mailto:you@example.com' }
+    - { icon: octicon:rss-16, label: RSS, url: '/atom.xml' }
+```
+
+`icon` 必须是离线图标包内已有的名字，`http(s)` 链接会新窗口打开。原来是 `profile.meta` 文字行，现已由社交图标行取代。
 ### 评论
 
 默认关闭。内置两种接法：
