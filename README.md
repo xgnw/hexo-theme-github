@@ -5,17 +5,17 @@
 界面、配色、图标、贡献图、标签云、角色墙、页脚顺序等与静态站点保持一致；所有依赖后端的数据，改成由主题在构建时生成的静态 JSON 提供，因此**不需要任何后端服务**。
 
 > 本仓库只有主题本体，与站点仓库 / Hugo 版主题各自独立：
-> - 站点（Halo 静态化版，a.432600.xyz 的源码）：[`blog`](https://github.com/babiwwa/blog)
-> - Hugo 版主题：[`hugo-theme-github`](https://github.com/babiwwa/hugo-theme-github)
+> - 站点（Halo 静态化版，a.432600.xyz 的源码）：[`blog`](https://github.com/xgnw/blog)
+> - Hugo 版主题：[`hugo-theme-github`](https://github.com/xgnw/hugo-theme-github)
 
 ## 安装到 Hexo 主题目录
 
 ```bash
 # 方式一：git clone 到站点 themes 目录
-git clone https://github.com/babiwwa/hexo-theme-github themes/hexo-theme-github
+git clone https://github.com/xgnw/hexo-theme-github themes/hexo-theme-github
 
 # 方式二：submodule
-git submodule add https://github.com/babiwwa/hexo-theme-github themes/hexo-theme-github
+git submodule add https://github.com/xgnw/hexo-theme-github themes/hexo-theme-github
 ```
 
 也可以直接下载本仓库的 zip，解压后把目录改名为 `themes/hexo-theme-github`。
