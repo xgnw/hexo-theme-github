@@ -195,3 +195,29 @@ html[data-color-scheme="dark"] body {
   width: 18px;
   height: 18px;
 }
+
+/* 侧栏居中：资料区（名字 / 简介 / 社交图标 / 统计）与各分区块标题、分类胶囊 */
+.profile-name,
+.profile-username {
+  text-align: center;
+}
+
+.profile-social {
+  width: 100%;
+  justify-content: center;
+  margin-left: 0;
+}
+
+.profile-meta .profile-stats-row {
+  justify-content: center;
+}
+
+.sidebar-locnav-heading,
+.sidebar-love-heading,
+.sidebar-tags-heading {
+  justify-content: center;
+}
+
+.sidebar-category-list {
+  justify-content: center;
+}
