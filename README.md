@@ -131,6 +131,18 @@ sidebar:
     person_two_avatar: /images/you.jpg
 ```
 
+### 站点路牌（左侧栏微动卡片）
+
+侧栏「更多信息」区第一块是站点路牌：蓝色牌头 + 西/东 箭头循环切换站点，整卡是数据驱动的，改 `layout/partials/sidebar.ejs` 里的 `<script type="application/json" data-location-data>` 即可，无需改 JS：
+
+```json
+[
+  { "text": "我在贵州很想你", "name": "83小驿站站", "sub": "主站 · 记录生活灵感", "url": "https://888333.xyz/", "avatar": "" },
+  { "text": "我在安徽很想你", "name": "安庆分站", "sub": "长江之畔", "url": "", "avatar": "" }
+]
+```
+
+字段说明：`text` 牌头大字；`name` 站点名；`sub` 副标题（留空自动隐藏）；`url` 站点链接（留空则整条不可点）；`avatar` 小头像（留空则隐藏）。样式挂在 `.sidebar-locnav`，随亮/暗色主题自动切换。
 ### 评论
 
 默认关闭。内置两种接法：
