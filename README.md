@@ -5,7 +5,7 @@
 界面、配色、图标、贡献图、标签云、角色墙、页脚顺序等与静态站点保持一致；所有依赖后端的数据，改成由主题在构建时生成的静态 JSON 提供，因此**不需要任何后端服务**。
 
 > 本仓库只有主题本体，与站点仓库 / Hugo 版主题各自独立：
-> - 站点（Halo 静态化版，a.432600.xyz 的源码）：[`halo-theme-github-static`](https://github.com/xgnw/halo-theme-github-static)
+> - 站点（Halo 静态化版，a.432600.xyz 的源码）：[`blog`](https://github.com/xgnw/blog)
 > - Hugo 版主题：[`hugo-theme-github`](https://github.com/xgnw/hugo-theme-github)
 
 ## 安装到 Hexo 主题目录
