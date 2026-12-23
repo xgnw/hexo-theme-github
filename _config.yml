@@ -57,6 +57,25 @@ sidebar:
     person_two_name: ''
     person_two_avatar: ''
 
+  # 站点路牌（左侧栏，西 / 东 循环切换）
+  signpost:
+    enabled: true
+    locations:
+      - text: 我在武汉很想你
+        name: 爸比娃娃的自留地
+        sub: 主站 · 记录生活灵感
+        url: https://888333.xyz/
+        avatar: ''
+      - text: 我在安徽很想你
+        name: 安庆分站
+        sub: 长江之畔
+        url: ''
+        avatar: ''
+      - text: 我在四川很想你
+        name: 成都分站
+        sub: 天府之国
+        url: ''
+        avatar: https://api.dicebear.com/7.x/identicon/svg?seed=chengdu
 # ------------------------------ 顶栏工具 ------------------------------
 header:
   clock: true

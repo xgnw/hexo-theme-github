@@ -4,16 +4,18 @@ import"./chunks/chunk-PPFSGBAI.js";import"./chunks/chunk-IHRIUEAN.js";import"./c
 (function () {
   var root = document.querySelector("[data-location-signage]");
   if (!root) return;
-  var dataNode = root.querySelector("[data-location-data]");
-  if (!dataNode) return;
   var list = [];
-  try {
-    list = JSON.parse(dataNode.textContent || "[]");
-  } catch (e) {
-    return;
-  }
-  if (!list || !list.length) return;
-  dataNode.remove();
+  root.querySelectorAll("[data-loc-item]").forEach(function (node) {
+    var item = {
+      text: node.dataset.locText || "",
+      name: node.dataset.locName || "",
+      sub: node.dataset.locSub || "",
+      url: node.dataset.locUrl || "",
+      avatar: node.dataset.locAvatar || "",
+    };
+    if (item.text || item.name) list.push(item);
+  });
+  if (!list.length) return;
 
   var textNode = root.querySelector("[data-loc-text]");
   var nameNode = root.querySelector("[data-loc-name]");
