@@ -7,7 +7,7 @@
     <a class="site-title" href="/"><%= s.title %></a>
     <nav id="primary-menu" class="profile-tabs">
       <% menu.forEach(function (item) { %>
-      <a class="<%= item.active ? 'is-active' : '' %>" data-menu-href="<%= item.path %>" href="<%= item.path %>" target="_self">
+      <a class="<%= item.active ? 'is-active' : '' %>" data-menu-href="<%= item.path %>" title="<%= item.name %>" href="<%= item.path %>" target="_self">
         <iconify-icon class="tab-icon" icon="<%= item.icon %>"></iconify-icon>
         <span><%= item.name %></span>
         <% if (item.badge) { %><span class="counter"><%= item.badge %></span><% } %>

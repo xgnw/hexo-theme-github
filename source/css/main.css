@@ -221,3 +221,13 @@ html[data-color-scheme="dark"] body {
 .sidebar-category-list {
   justify-content: center;
 }
+
+/* ===== 顶栏窄屏适配（与 blog 仓库 theme/css/main.css 同步） =====
+   问题：菜单项文字在 1240–1440 这类笔记本宽度下被挤出可视区，只露出半个图标；
+   搜索、天气、时间按钮还会被 flex 压成一条缝。下面的规则按宽度逐级让位：
+   先收紧导航内边距 → 收掉时间胶囊 → 收掉天气 → 平板宽度转纯图标。 */
+.search-box,.weather-widget,.header-clock,.header-actions,.menu-toggle{flex:0 0 auto}
+@media (min-width:721px) and (max-width:1440px){.profile-tabs{gap:0}.profile-tabs a{gap:7px;padding:0 10px}}
+@media (min-width:721px) and (max-width:1320px){.header-clock{display:none}.profile-tabs a{padding:0 9px}}
+@media (min-width:721px) and (max-width:1120px){.weather-widget{display:none}.profile-tabs a{gap:6px;padding:0 8px}}
+@media (min-width:721px) and (max-width:1000px){.profile-tabs a{gap:0;padding:0 10px}.profile-tabs a>span:not(.counter){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.profile-tabs .counter{display:none}}
