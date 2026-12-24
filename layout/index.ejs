@@ -1,5 +1,9 @@
 <%
-  const latest = site.posts.sort('-date').limit(theme.home && theme.home.latest_count ? theme.home.latest_count : 4).toArray();
+  // 首页最新文章篇数：theme.home.latest_count 优先；为 0 或未填时跟随分页 config.per_page（每页文章数）
+  const latestCount = (theme.home && Number(theme.home.latest_count) > 0)
+    ? Number(theme.home.latest_count)
+    : (Number(config.per_page) > 0 ? Number(config.per_page) : 10);
+  const latest = site.posts.sort('-date').limit(latestCount).toArray();
   const english = theme.home && theme.home.contribution_graph_english;
 %>
 <section class="section-heading">

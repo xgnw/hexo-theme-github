@@ -106,7 +106,8 @@ footer:
 
 # ------------------------------ 首页 ------------------------------
 home:
-  latest_count: 4
+  # 首页「最新文章」显示几篇；0 = 跟随分页（config.per_page，即每页文章数）
+  latest_count: 0
   contribution_graph: true
   contribution_graph_english: false
   activity_limit: 6
