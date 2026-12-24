@@ -8,11 +8,18 @@ const { makeExcerpt, iso, normalizePath } = require('./lib/utils');
 
 const DEFAULT_PAGE_SIZE = 10;
 
-/** 文章永久链接：/posts/xxx/ */
+/**
+ * 文章永久链接：
+ * - 目录式 permalink（posts/:slug/）→ /posts/xxx/
+ * - 文件式 permalink（:slug.html）→ /xxx.html
+ * 两种都直接沿用 Hexo 生成的真实路径，主题不做二次拼接。
+ */
 function postUrl(post) {
   let value = String(post.path || '');
   if (value.endsWith('index.html')) value = value.slice(0, -10);
   if (!value.startsWith('/')) value = '/' + value;
+  // 已经是具体文件（以 .html 结尾）就原样返回，不再补斜杠
+  if (/\.html?$/i.test(value)) return value;
   if (!value.endsWith('/')) value += '/';
   return value;
 }

@@ -46,7 +46,7 @@ theme: hexo-theme-github
 
 ```yaml
 # 主题的静态数据接口用的是 /data/ 目录，别被文章永久链接占用
-permalink: posts/:slug/   # 推荐，与主题模板的 /posts/xxx/ 一致
+permalink: :slug.html   # 推荐：/xxx.html，和静态站的文件结构一致
 ```
 
 安装依赖（如果还没装）：
@@ -62,7 +62,7 @@ npm install hexo hexo-renderer-ejs hexo-renderer-marked
 | 配置 | 值 | 原因 |
 | --- | --- | --- |
 | `highlight.enable` | `false` | 主题 CSS 按 GitHub 风格处理裸 `<pre><code>`；开启 Hexo 高亮会多出 `table.gutter` 行号列，代码块会显示成两格错位 |
-| `permalink` | `posts/:slug/` | 与归档页、文章卡片的链接格式统一 |
+| `permalink` | `:slug.html` | 生成 `/xxx.html`；目录式 `posts/:slug/` 也兼容，主题按 Hexo 实际路径出链接 |
 
 主题自带 `scripts/compat.js`，会在启动时尝试把 `highlight.enable` 关掉、`syntax_highlighter` 置空；如果你的站点其它地方依赖高亮，请在站点配置里显式关掉它。另外主题附带的 `source/css/extra.css` 也把 `figure.highlight` 压平成单块代码样式，双保险。
 
