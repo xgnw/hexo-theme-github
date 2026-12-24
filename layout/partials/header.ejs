@@ -1,7 +1,7 @@
 <% const s = gh_site(); const theme_ = theme; const menu = gh_menu(); %>
 <header class="github-header">
   <div class="header-inner">
-    <a class="octo-mark" href="/" aria-label="Home">
+    <a class="octo-mark" href="/" aria-label="首页">
       <img src="<%= s.logo %>" alt="<%= s.title %>">
     </a>
     <a class="site-title" href="/"><%= s.title %></a>
@@ -52,13 +52,13 @@
 </header>
 
 <div class="search-overlay" data-search-overlay hidden>
-  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索">
     <form class="search-dialog-form" data-search-form>
       <svg viewBox="0 0 16 16" aria-hidden="true">
         <path d="M10.68 11.74a6 6 0 1 1 1.06-1.06l3.04 3.04a.75.75 0 1 1-1.06 1.06ZM11.5 7a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0Z" />
       </svg>
       <input data-search-input type="search" name="keyword" autocomplete="off" placeholder="搜索文章..." aria-label="搜索文章">
-      <button type="button" data-search-close aria-label="Close search">Esc</button>
+      <button type="button" data-search-close aria-label="关闭搜索">Esc</button>
     </form>
     <div class="search-status" data-search-status>输入关键词搜索</div>
     <div class="search-results" data-search-results></div>

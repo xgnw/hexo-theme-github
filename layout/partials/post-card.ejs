@@ -7,14 +7,14 @@
       </svg>
       <a href="/<%= post.path %>"><%= post.title %></a>
     </h3>
-    <span class="repo-visibility">Public</span>
+    <span class="repo-visibility">公开</span>
   </div>
-  <p class="repo-desc"><%= gh_excerpt(post, 110) || 'No description provided.' %></p>
+  <p class="repo-desc"><%= gh_excerpt(post, 110) || '暂无摘要' %></p>
   <div class="repo-meta">
     <span class="language-dot"></span>
     <% if (cats.length) { %>
     <a href="/<%= cats[0].path %>"><%= cats[0].name %></a>
     <% } else { %><span>Markdown</span><% } %>
-    <time datetime="<%= gh_iso(post.date) %>">Updated <%= gh_date(post.date, 'MMM d') %></time>
+    <time datetime="<%= gh_iso(post.date) %>">更新于 <%= gh_date(post.date, 'MMM d') %></time>
   </div>
 </li>

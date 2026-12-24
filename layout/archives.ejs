@@ -50,7 +50,7 @@
           <% if (cats.length) { %>
           <a href="/<%= cats[0].path %>"><%= cats[0].name %></a>
           <% } else { %><span>未分类</span><% } %>
-          <time datetime="<%= gh_iso(post.date) %>">Updated <%= gh_date(post.date, 'MMM d') %></time>
+          <time datetime="<%= gh_iso(post.date) %>">更新于 <%= gh_date(post.date, 'MMM d') %></time>
         </div>
       </div>
       <div class="repository-side">
@@ -74,9 +74,9 @@
 </section>
 
 <nav class="pagination">
-  <% if (current > 1) { %><a href="<%= base %><%= current === 2 ? '' : 'page/' + (current - 1) + '/' %>">Previous</a><% } %>
+  <% if (current > 1) { %><a href="<%= base %><%= current === 2 ? '' : 'page/' + (current - 1) + '/' %>">上一页</a><% } %>
   <span><%= current %> / <%= totalPages %></span>
-  <% if (current < totalPages) { %><a href="<%= base %>page/<%= current + 1 %>/">Next</a><% } %>
+  <% if (current < totalPages) { %><a href="<%= base %>page/<%= current + 1 %>/">下一页</a><% } %>
 </nav>
 
 <nav class="post-side-actions" aria-label="页面快捷操作">
