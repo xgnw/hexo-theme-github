@@ -20,6 +20,15 @@ git submodule add https://github.com/xgnw/hexo-theme-github themes/hexo-theme-gi
 
 也可以直接下载本仓库的 zip，解压后把目录改名为 `themes/hexo-theme-github`。
 
+## 配套图形客户端（推荐）
+
+不想敲命令的话，可以配一个桌面客户端来写文章、改配置、一键构建发布：
+
+- **[HexoHub](https://github.com/forever218/HexoHub)** —— 开源的 Hexo 桌面管理端，Tauri 框架发行版安装包只有几 MB，安装后二十来兆。文章增删改、主题配置、构建与部署都能在界面里完成，适合日常写作。
+- 本站另有一个自用的 Tauri 客户端 **星阁 / Xignew**（源码在 [`blog`](https://github.com/xgnw/blog) 仓库的 `desktop-tauri/`），只针对本站的 `content/` 数据结构，不通用，仅供参考。
+
+> 主题本身不依赖任何客户端，命令行 `hexo generate` 一样能出站。
+
 
 ## 特点
 
